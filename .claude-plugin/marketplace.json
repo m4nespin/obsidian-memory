@@ -1,0 +1,14 @@
+{
+  "name": "obsidian-memory",
+  "owner": {
+    "name": "Emmanuel Espinal"
+  },
+  "description": "Long-term memory for Claude Code as a git-synced Obsidian vault.",
+  "plugins": [
+    {
+      "name": "obsidian-memory",
+      "source": "./plugins/obsidian-memory",
+      "description": "Long-term memory for Claude Code as a git-synced Obsidian vault (Karpathy's LLM-wiki pattern)."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "description": "Load the memory index at session start (cloning or pulling the vault first); commit and push the vault in the background after any turn that changed it.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "P=python3; $P -c '' 2>/dev/null || P=python; \"$P\" \"${CLAUDE_PLUGIN_ROOT}/skills/obsidian-memory/vault.py\" context",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "P=python3; $P -c '' 2>/dev/null || P=python; \"$P\" \"${CLAUDE_PLUGIN_ROOT}/skills/obsidian-memory/vault.py\" sync --quiet",
+            "timeout": 60,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

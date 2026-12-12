@@ -1,0 +1,23 @@
+{
+  "name": "obsidian-memory",
+  "description": "Long-term memory for Claude Code as an Obsidian vault of linked markdown pages (Karpathy's LLM-wiki pattern): loads the index at session start, saves what matters, prunes nightly, and syncs the vault across devices with git.",
+  "author": {
+    "name": "Emmanuel Espinal"
+  },
+  "repository": "https://github.com/m4nespin/obsidian-memory",
+  "keywords": ["memory", "obsidian", "llm-wiki", "knowledge-base"],
+  "userConfig": {
+    "vault": {
+      "type": "string",
+      "title": "Vault folder",
+      "description": "Absolute path of the Obsidian vault on this machine, e.g. C:/Users/you/Documents/Claude Memory or ~/Documents/Claude Memory. Created or cloned there if missing.",
+      "default": ""
+    },
+    "remote": {
+      "type": "string",
+      "title": "Vault git remote",
+      "description": "Git URL of the private repo that syncs the vault between devices, e.g. https://github.com/you/claude-memory-vault.git. Leave empty to keep the vault on this machine only.",
+      "default": ""
+    }
+  }
+}
